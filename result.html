@@ -1,0 +1,212 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumahita Result Portal</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+.header{
+background:#0d47a1;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+.header h1{
+font-size:30px;
+}
+
+.header h3{
+margin-top:10px;
+font-weight:normal;
+}
+
+.container{
+max-width:800px;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+.search-box{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.search-box input{
+flex:1;
+padding:12px;
+font-size:16px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+.search-box button{
+padding:12px 20px;
+background:#0d47a1;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.search-box button:hover{
+background:#08306b;
+}
+
+.result-card{
+display:none;
+border:1px solid #ddd;
+padding:20px;
+border-radius:10px;
+background:#fafafa;
+}
+
+.result-card h2{
+color:#0d47a1;
+margin-bottom:15px;
+}
+
+.result-card p{
+margin:10px 0;
+font-size:18px;
+}
+
+.pass{
+color:green;
+font-weight:bold;
+}
+
+.fail{
+color:red;
+font-weight:bold;
+}
+
+.pdf-btn{
+margin-top:15px;
+background:green;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.notfound{
+color:red;
+font-weight:bold;
+font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>SUMAHITA SKILL EDUCATION INDIA FOUNDATION</h1>
+<h3>Pre-School & Day Care Facilitator Examination Result 2026</h3>
+</div>
+
+<div class="container">
+
+<div class="search-box">
+<input type="text" id="roll" placeholder="Enter Enrollment ID (CAN Number)">
+<button onclick="checkResult()">Check Result</button>
+</div>
+
+<div id="result" class="result-card"></div>
+
+</div>
+
+<script>
+
+const students = {
+
+"CAN_40286248":{name:"Rajandeep Kaur",percentage:"80.08%",result:"PASS"},
+"CAN_40286249":{name:"Anjana",percentage:"82.53%",result:"PASS"},
+"CAN_40286250":{name:"Manita",percentage:"83.13%",result:"PASS"},
+"CAN_40286251":{name:"Ms. Samesta Rani",percentage:"83.53%",result:"PASS"},
+"CAN_40286252":{name:"Neha",percentage:"82.00%",result:"PASS"},
+"CAN_40286453":{name:"Geeta",percentage:"81.06%",result:"PASS"},
+"CAN_40286454":{name:"Deepali",percentage:"82.27%",result:"PASS"},
+"CAN_40286455":{name:"Kavita",percentage:"80.53%",result:"PASS"},
+"CAN_40286456":{name:"Poonam",percentage:"84.13%",result:"PASS"},
+"CAN_40286458":{name:"Anupriya",percentage:"83.06%",result:"PASS"},
+"CAN_40286459":{name:"Gurpreet Kour",percentage:"83.06%",result:"PASS"},
+"CAN_40286460":{name:"Savita",percentage:"76.53%",result:"PASS"},
+"CAN_40286461":{name:"Ms. Chhinder Pal",percentage:"78.13%",result:"PASS"},
+"CAN_40286462":{name:"Pooja",percentage:"80.80%",result:"PASS"},
+"CAN_40286463":{name:"Ms. Paramjeet Singh",percentage:"82.00%",result:"PASS"},
+"CAN_40286464":{name:"Pushpa",percentage:"81.07%",result:"PASS"},
+"CAN_40286465":{name:"Ms. Chhinder Pal Kour",percentage:"80.40%",result:"PASS"},
+"CAN_40286466":{name:"Ms. Preeti Verma",percentage:"82.13%",result:"PASS"},
+"CAN_40286467":{name:"Ms. Pooja",percentage:"81.87%",result:"PASS"},
+"CAN_40288009":{name:"Rekha",percentage:"82.00%",result:"PASS"},
+"CAN_40476795":{name:"Jaspreet Kaur",percentage:"81.07%",result:"PASS"}
+
+};
+
+function checkResult(){
+
+let roll=document.getElementById("roll").value.trim().toUpperCase();
+
+let resultBox=document.getElementById("result");
+
+if(students[roll]){
+
+let s=students[roll];
+
+resultBox.style.display="block";
+
+resultBox.innerHTML=`
+<h2>Result Details</h2>
+
+<p><b>Candidate Name :</b> ${s.name}</p>
+
+<p><b>Enrollment ID :</b> ${roll}</p>
+
+<p><b>Course :</b> Pre-School & Day Care Facilitator</p>
+
+<p><b>Percentage :</b> ${s.percentage}</p>
+
+<p><b>Result Status :</b>
+<span class="${s.result==='PASS'?'pass':'fail'}">${s.result}</span>
+</p>
+
+<button class="pdf-btn" onclick="window.print()">
+Download PDF
+</button>
+`;
+
+}else{
+
+resultBox.style.display="block";
+
+resultBox.innerHTML=
+"<div class='notfound'>Result Not Found</div>";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+```
